@@ -1,6 +1,7 @@
 import cv2
 
 camera = cv2.VideoCapture(0)
+mode = "r"
 
 while True:
     success, frame = camera.read()
@@ -9,23 +10,33 @@ while True:
 
     frame = cv2.flip(frame, 1)
 
-    frame[:, :, 0] = 0
-    frame[:, :, 1] = 0
+    if mode == "r":
+        frame[:, :, 0] = 0
+        frame[:, :, 1] = 0
+    elif mode == "g":
+        frame[:, :, 0] = 0
+        frame[:, :, 2] = 0
+    elif mode == "b":
+        frame[:, :, 1] = 0
+        frame[:, :, 2] = 0
 
     cv2.putText(
-        frame, 
-        "Press 'q' to quit", 
+        frame,
+        "Keys: [r]ed [g]reen [b]lue [n]ormal [q]uit",
         (20, 40),
         cv2.FONT_HERSHEY_SIMPLEX,
-        1,
+        0.7,
         (255, 255, 255),
-        2
+        2,
     )
 
-    cv2.imshow("Red Camera", frame)
+    cv2.imshow("Color Filter Camera", frame)
 
-    if cv2.waitKey(1) & 0xFF == ord("q"):
+    key = cv2.waitKey(1) & 0xFF
+    if key == ord("q"):
         break
+    elif key in [ord("r"), ord("g"), ord("b"), ord("n")]:
+        mode = chr(key)
 
 camera.release()
 cv2.destroyAllWindows()
