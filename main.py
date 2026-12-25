@@ -1,17 +1,7 @@
-import cv2
+import cv2 
 
-camera = cv2.VideoCapture(0)
+cv2.imread('assets/logo.png', 0)
 
-while True:
-    success, frame = camera.read()
-
-    if not success:
-        break
-
-    cv2.imshow("Original Camera", frame)
-    
-    if cv2.waitKey(1) & 0xFF == ord("q"):
-        break
-
-camera.release()
+cv2.imshow('Image Window Test Name', img)
+cv2.waitKey(0)
 cv2.destroyAllWindows()
