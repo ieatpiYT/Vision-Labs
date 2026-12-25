@@ -1,7 +1,16 @@
+import numpy as np
 import cv2 
 
-img = cv2.imread('assets/logo.webp', 0)
+cap = cv2.VideoCapture(0)
 
-cv2.imshow("Test", img)
-cv2.waitKey(0)
+while True:
+    ret, frame  = cap.read()
+
+    cv2.imshow('window name', frame)
+
+    if cv2.waitKey(1) == ord('q'):
+        break
+
+
+cap.release()
 cv2.destroyAllWindows()
