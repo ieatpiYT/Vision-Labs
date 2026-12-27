@@ -8,7 +8,8 @@ while True:
     width = int(cap.get(3))
     height = int(cap.get(4))
 
-    img = cv2.line(frame, (0,0), (width, height), (0, 0, 255), 10)
+    # Take BGR pixel values and covert to HSV (Hue, saturation, and lightness)
+    hsv = cv2.cvtColor(frame, cv2.COLOR_BGR2HSV)
 
     cv2.imshow('blue line', img)
 
