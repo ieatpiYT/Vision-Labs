@@ -8,10 +8,15 @@ while True:
     width = int(cap.get(3))
     height = int(cap.get(4))
 
-    # Take BGR pixel values and covert to HSV (Hue, saturation, and lightness)
     hsv = cv2.cvtColor(frame, cv2.COLOR_BGR2HSV)
+    lower_blue = np.array([20, 40, 50])
+    upper_blue = np.array([35, 255, 255])
 
-    cv2.imshow('blue line', hsv)
+    mask = cv2.inRange(hsv, lower_blue, upper_blue)
+
+    result = cv2.bitwise_and(frame, frame, mask = mask)
+
+    cv2.imshow('blue mask black everything else frame', result)
 
     if cv2.waitKey(1) == ord('q'):
         break
