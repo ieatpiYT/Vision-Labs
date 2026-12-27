@@ -11,7 +11,7 @@ while True:
     # Take BGR pixel values and covert to HSV (Hue, saturation, and lightness)
     hsv = cv2.cvtColor(frame, cv2.COLOR_BGR2HSV)
 
-    cv2.imshow('blue line', img)
+    cv2.imshow('blue line', hsv)
 
     if cv2.waitKey(1) == ord('q'):
         break
