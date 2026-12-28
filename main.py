@@ -1,23 +1,24 @@
 import numpy as np
 import cv2
 
-cap = cv2.VideoCapture(0)
+img = cv2.imread('assets/logo.webp')
+img = cv2.resize(img, (0, 0), fx=0.75, fy=0.75)
+gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY) # grayscale to capture good features to track (stark contrast in brightness between pixels)
 
-while True:
-    ret, frame = cap.read()
-    hsv = cv2.cvtColor(frame, cv2.COLOR_BGR2HSV)
+corners = cv2.goodFeaturesToTrack(gray, 10, 0.01, 10)
+corners = np.intp(corners)
 
-    lower_blue = np.array([90, 50, 50])
-    upper_blue = np.array([130, 255, 255])
-    mask = cv2.inRange(hsv, lower_blue, upper_blue)
+for corner in corners:
+	x, y = corner.ravel()
+	cv2.circle(img, (x, y), 5, (255, 0, 0), -1)
 
-    result = np.full(frame.shape, (0, 255, 0), dtype=np.uint8)
+for i in range(len(corners)):
+	for j in range(i + 1, len(corners)):
+		corner1 = tuple(corners[i][0])
+		corner2 = tuple(corners[j][0])
+		color = tuple(map(lambda x: int(x), np.random.randint(0, 255, size=3)))
+		cv2.line(img, corner1, corner2, color, 1)
 
-    result[mask > 0] = frame[mask > 0]
-
-    cv2.imshow('custom background', result)
-    if cv2.waitKey(1) == ord('q'):
-        break
-
-cap.release()
+cv2.imshow('Frame', img)
+cv2.waitKey(0)
 cv2.destroyAllWindows()
