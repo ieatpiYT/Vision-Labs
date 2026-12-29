@@ -1,24 +1,30 @@
 import numpy as np
 import cv2
 
-img = cv2.imread('assets/logo.webp')
-img = cv2.resize(img, (0, 0), fx=0.75, fy=0.75)
-gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY) # grayscale to capture good features to track (stark contrast in brightness between pixels)
+img = cv2.imread('assets/nest.png', 0)
+template = cv2.imread('assets/hawk.png', 0)
 
-corners = cv2.goodFeaturesToTrack(gray, 10, 0.01, 10)
-corners = np.intp(corners)
+h, w = template.shape
 
-for corner in corners:
-	x, y = corner.ravel()
-	cv2.circle(img, (x, y), 5, (255, 0, 0), -1)
+methods = [cv2.TM_CCOEFF, cv2.TM_CCOEFF_NORMED, cv2.TM_CCORR,
+            cv2.TM_CCORR_NORMED, cv2.TM_SQDIFF, cv2.TM_SQDIFF_NORMED]
 
-for i in range(len(corners)):
-	for j in range(i + 1, len(corners)):
-		corner1 = tuple(corners[i][0])
-		corner2 = tuple(corners[j][0])
-		color = tuple(map(lambda x: int(x), np.random.randint(0, 255, size=3)))
-		cv2.line(img, corner1, corner2, color, 1)
+for method in methods:
+    img2 = img.copy()
 
-cv2.imshow('Frame', img)
+    result = cv2.matchTemplate(img2, template, method)
+    
+    min_val, max_val, min_loc, max_loc = cv2.minMaxLoc(result)
+
+    if method in [cv2.TM_SQDIFF, cv2.TM_SQDIFF_NORMED]:
+        location = min_loc
+    else:
+        location = max_loc
+
+
+bottom_right = (location[0] + w, location[1] + h)    
+
+cv2.rectangle(img2, location, bottom_right, 255, 5)
+cv2.imshow('Match Found', img2)
 cv2.waitKey(0)
 cv2.destroyAllWindows()
